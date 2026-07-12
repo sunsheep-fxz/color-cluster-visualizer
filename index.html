@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>图片颜色聚类可视化系统</title>
+    <!-- ECharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 图片颜色聚类可视化系统</h1>
+            <p class="subtitle">基于 K-means 的图像主色提取与智能色彩评价</p>
+        </header>
+
+        <!-- 第一行：图片加载 -->
+        <section class="control-section">
+            <div class="control-group">
+                <label>示例图片：</label>
+                <button class="sample-btn" data-src="assets/sample1.jpg">🌅 日落</button>
+                <button class="sample-btn" data-src="assets/sample2.jpg">🌲 森林</button>
+                <button class="sample-btn" data-src="assets/sample3.jpg">🏙️ 城市</button>
+            </div>
+            <div class="control-group">
+                <label for="imageUpload">或上传：</label>
+                <input type="file" id="imageUpload" accept="image/*" />
+            </div>
+        </section>
+
+        <!-- 第二行：聚类参数 -->
+        <section class="control-section">
+            <div class="control-group">
+                <label for="kRange">聚类数 K：</label>
+                <input type="range" id="kRange" min="2" max="10" value="3" step="1" />
+                <input type="number" id="kInput" value="3" min="2" max="10" step="1" />
+                <button id="clusterBtn" class="primary-btn">🚀 聚类</button>
+            </div>
+            <div class="control-group">
+                <label>颜色空间：</label>
+                <label class="radio-label"><input type="radio" name="colorSpace" value="RGB" checked /> RGB</label>
+                <label class="radio-label"><input type="radio" name="colorSpace" value="LAB" /> LAB</label>
+            </div>
+            <div class="control-group">
+                <label>图表类型：</label>
+                <button id="barChartBtn" class="chart-type-btn active">📊 柱状图</button>
+                <button id="pieChartBtn" class="chart-type-btn">🥧 饼图</button>
+            </div>
+        </section>
+
+        <!-- 第三行：AI 配置 -->
+       
+<section class="control-section ai-config">
+    <div class="control-group">
+        <label for="apiKeyInput">🔑 DeepSeek API Key：</label>
+        <input type="password" id="apiKeyInput" placeholder="输入你的 DeepSeek API Key" />
+        <button id="saveKeyBtn" class="secondary-btn">保存</button>
+        <span id="keyStatus" class="key-status"></span>
+    </div>
+    <div class="control-group">
+        <button id="harmonyBtn" class="primary-btn">🎨 评判颜色和谐度</button>
+    </div>
+    <div class="control-group">
+    <button id="clearKeyBtn" class="secondary-btn" style="background:#fee2e2;color:#dc2626;">清除</button>
+    </div>
+</section>
+        <!-- 预览区 -->
+        <div class="preview-area">
+            <div class="image-wrapper">
+                <canvas id="previewCanvas"></canvas>
+                <p id="infoText">请上传图片或点击示例图片开始</p>
+            </div>
+        </div>
+
+        <!-- 图表区 -->
+        <div id="chartContainer"></div>
+
+        <!-- 色板区 -->
+        <div id="colorPalette" class="color-palette"></div>
+
+        <!-- AI 结果区 -->
+        <div id="aiResult" class="ai-result">
+            <div class="ai-result-header">
+                <span>🤖 AI 色彩和谐度评价</span>
+                <span id="aiTimestamp"></span>
+            </div>
+            <div class="ai-result-body" id="aiResultBody">
+                <p class="placeholder">点击「评判颜色和谐度」按钮，AI 将分析当前配色方案</p>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer>
+            <p>基于 K-means 聚类 · 支持 RGB/LAB 颜色空间 · AI 色彩评价</p>
+        </footer>
+    </div>
+
+    <!-- JS 模块 -->
+    <script src="js/colorSpace.js"></script>
+    <script src="js/imageLoader.js"></script>
+    <script src="js/kmeans.js"></script>
+    <script src="js/chartRenderer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
